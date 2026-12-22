@@ -2,54 +2,42 @@
 (function () {
     'use strict';
 
-    var UAKINO = {
-        name: 'UAKino',
-        version: '1.0.0',
+    if (!window.Lampa) return;
 
-        start: function () {
-            Lampa.Component.add('uakino', function () {
-                var component = this;
+    function start() {
+        Lampa.Component.add('uakino', function () {
+            var html = $('<div class="about"></div>');
 
-                component.create = function () {
-                    component.activity.loader(true);
+            html.append(
+                '<div class="about__text">' +
+                '<h2>UAKino Player 1.1</h2>' +
+                '<p>Розширення успішно запущене!</p>' +
+                '<p>Український відеокаталог</p>' +
+                '</div>'
+            );
 
-                    component.activity.render().find('.uakino-content')
-                        .remove();
+            this.create = function () {
+                return html;
+            };
 
-                    var html = $('<div class="uakino-content"></div>');
+            this.start = function () {
+                this.render();
+            };
 
-                    html.append(
-                        '<div class="uakino-title">' +
-                        '<h2>UAKino</h2>' +
-                        '<p>Український відеокаталог</p>' +
-                        '<p>Власний каталог відео</p>' +
-                        '</div>'
-                    );
+            this.render = function () {
+                return html;
+            };
+        });
 
-                    component.activity.render().append(html);
-                    component.activity.loader(false);
-                };
+        Lampa.Listener.follow('app', function (event) {
+            if (event.type === 'ready') {
+                Lampa.Menu.add({
+                    title: 'UAKino',
+                    component: 'uakino'
+                });
+            }
+        });
+    }
 
-                component.start = function () {
-                    component.create();
-                };
-
-                component.render = function () {
-                    return component.activity.render();
-                };
-            });
-
-            Lampa.Listener.follow('app', function (event) {
-                if (event.type === 'ready') {
-                    Lampa.Menu.add({
-                        title: 'UAKino',
-                        component: 'uakino',
-                        icon: '<svg></svg>'
-                    });
-                }
-            });
-        }
-    };
-
-    if (window.Lampa) UAKINO.start();
+    start();
 })();
